@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dossier de compétences de Dan ARNOUD - Dessinateur / Concepteur Mécanique spécialisé en Aéronautique & Spatial">
+    <title>Dan ARNOUD - Dessinateur / Concepteur Mécanique - Aéronautique & Spatial</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #0b1120;
+            --text-primary: #e5e7eb;
+            --text-secondary: #94a3b8;
+            --accent-blue: #38bdf8;
+            --accent-yellow: #facc15;
+            --border-color: #1e293b;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, #020617 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header / Hero */
+        header {
+            background: linear-gradient(135deg, #0b1120 0%, #1e293b 100%);
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--accent-blue);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+        }
+
+        .hero-title {
+            color: var(--accent-blue);
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .hero-subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+
+        .hero-description {
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .contact-quick {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .contact-quick a {
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 10px 20px;
+            border: 1px solid var(--accent-blue);
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-quick a:hover {
+            background: var(--accent-blue);
+            color: var(--bg-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+        }
+
+        .cta-download {
+            display: inline-block;
+            margin-top: 10px;
+            color: var(--accent-yellow);
+            font-size: 0.95rem;
+            text-decoration: none;
+        }
+
+        /* Main Content */
+        main {
+            padding: 60px 0;
+        }
+
+        section {
+            margin-bottom: 80px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 35px;
+            color: var(--text-primary);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-blue), transparent);
+        }
+
+        /* Resume Section */
+        .resume-text {
+            background: var(--bg-card);
+            padding: 35px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            line-height: 1.8;
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .skill-category {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(56, 189, 248, 0.2);
+        }
+
+        .skill-category h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--accent-blue);
+            font-weight: 600;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--text-primary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background: rgba(56, 189, 248, 0.2);
+            border-color: var(--accent-blue);
+            transform: scale(1.05);
+        }
+
+        /* Experience Section */
+        .experience-timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .experience-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--accent-blue), transparent);
+        }
+
+        .experience-item {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 25px;
+            position: relative;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .experience-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 20px rgba(56, 189, 248, 0.15);
+        }
+
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            left: -49px;
+            top: 35px;
+            width: 16px;
+            height: 16px;
+            background: var(--accent-blue);
+            border-radius: 50%;
+            border: 3px solid var(--bg-primary);
+            box-shadow: 0 0 0 3px var(--accent-blue);
+        }
+
+        .experience-header {
+            margin-bottom: 15px;
+        }
+
+        .experience-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+
+        .experience-company {
+            color: var(--accent-blue);
+            font-size: 1.05rem;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .experience-date {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        .experience-icon {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .experience-details {
+            margin-top: 15px;
+        }
+
+        .experience-details ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .experience-details li {
+            padding: 8px 0 8px 25px;
+            position: relative;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .experience-details li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent-blue);
+            font-weight: bold;
+        }
+
+        /* Formation Section */
+        .formation-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .formation-item {
+            background: var(--bg-card);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 20px;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .formation-item:hover {
+            transform: translateX(5px);
+            border-color: var(--accent-blue);
+        }
+
+        .formation-year {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--accent-yellow);
+            text-align: center;
+            padding: 10px;
+            background: rgba(250, 204, 21, 0.1);
+            border-radius: 8px;
+        }
+
+        .formation-details h3 {
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+
+        .formation-details p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(56, 189, 248, 0.2);
+            border-color: var(--accent-blue);
+        }
+
+        .project-card h3 {
+            font-size: 1.3rem;
+            color: var(--accent-blue);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .project-label {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            margin-top: 12px;
+            display: block;
+        }
+
+        .project-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .project-tools {
+            margin-top: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .project-tool {
+            background: rgba(250, 204, 21, 0.1);
+            color: var(--accent-yellow);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(250, 204, 21, 0.3);
+        }
+
+        /* Interests Section */
+        .interests-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .interest-item {
+            background: var(--bg-card);
+            padding: 25px 35px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            min-width: 150px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .interest-item:hover {
+            transform: scale(1.05);
+            border-color: var(--accent-blue);
+            box-shadow: 0 8px 20px rgba(56, 189, 248, 0.2);
+        }
+
+        .interest-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .interest-item p {
+            color: var(--text-primary);
+            font-weight: 500;
+            font-size: 1.05rem;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--bg-card);
+            padding: 50px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-item-icon {
+            font-size: 2rem;
+            color: var(--accent-blue);
+        }
+
+        .contact-item a {
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item a:hover {
+            color: var(--accent-yellow);
+            transform: scale(1.05);
+        }
+
+        .contact-cta {
+            margin-top: 30px;
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero-title {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            .experience-timeline {
+                padding-left: 30px;
+            }
+
+            .experience-item::before {
+                left: -39px;
+            }
+
+            .formation-item {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .skills-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-section {
+                padding: 30px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .contact-quick {
+                flex-direction: column;
+            }
+
+            .contact-quick a {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="hero-content">
+            <h1>Dan ARNOUD</h1>
+            <p class="hero-title">Dessinateur / Concepteur Mécanique – Aéronautique & Spatial</p>
+            <p class="hero-subtitle">CATIA V5 · 3DEXPERIENCE · CREO · Outillages · NIDA · MLI · FTA</p>
+            
+            <div class="hero-description">
+                <p>
+                    Fort de 3 années d'expérience en conception de systèmes pour l'aéronautique et le spatial, j'interviens sur des programmes majeurs d'Airbus Defense & Space (Trishna, MSR, LSTM). Spécialisé dans la conception de panneaux NIDA, d'outillages et de systèmes MLI, je maîtrise la mise en liasse de plans, le tolérancement FTA et la gestion de BOM pour des solutions industrialisables et testables.
+                </p>
+            </div>
+            
+            <div class="contact-quick">
+                <a href="tel:+33628060654">📞 06 28 06 06 54</a>
+                <a href="mailto:arnoud.dan@gmail.com">✉ arnoud.dan@gmail.com</a>
+                <a href="https://www.linkedin.com/in/dan-arnoud-2201831b5" target="_blank">🔗 LinkedIn</a>
+            </div>
+            
+            <span class="cta-download">📄 CV disponible sur demande</span>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Résumé professionnel -->
+        <section id="resume">
+            <h2 class="section-title">Résumé professionnel</h2>
+            <div class="resume-text">
+                <p>
+                    Passionné par la conception mécanique appliquée aux secteurs aéronautique et spatial, je combine 3 ans d'expertise technique avec 6 ans d'expérience en management d'équipe. Mon parcours chez Expleo Group en sous-traitance Airbus Defense & Space m'a permis de développer une solide maîtrise des outils CAO (CATIA V5, 3DEXPERIENCE, CREO Parametric) et des méthodologies de conception rigoureuses. J'ai contribué à des projets satellites d'envergure (Trishna, MSR, LSTM) en intervenant sur la modélisation 3D d'instruments, la conception d'outillages pour tests vibratoires et intégration, ainsi que la conception de systèmes MLI avec pré-études surfaciques. Mon expérience en aménagement cabine chez ECM a renforcé ma compréhension des contraintes de certification et de réglementation aéronautique. Ma double compétence technique et managériale, acquise lors de mes années chez McDonald's où je supervisais une équipe de 30 personnes, me permet d'allier rigueur documentaire, sens de l'organisation et collaboration multi-disciplinaire. Je suis reconnu pour ma fiabilité dans la préparation de liasses de plans, la gestion de BOM et l'application du tolérancement FTA, compétences essentielles pour livrer des solutions industrialisables dans les délais. Curieux, rigoureux et responsable, je recherche à mettre mon savoir-faire et mon savoir-être au service de projets techniques ambitieux dans l'industrie aéronautique et spatiale.
+                </p>
+            </div>
+        </section>
+
+        <!-- Compétences clés -->
+        <section id="skills">
+            <h2 class="section-title">Compétences clés</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>🛠 CAO & Conception</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">CATIA V5</span>
+                        <span class="skill-tag">3DEXPERIENCE</span>
+                        <span class="skill-tag">CREO Parametric</span>
+                        <span class="skill-tag">SolidWorks</span>
+                        <span class="skill-tag">Dessin industriel</span>
+                        <span class="skill-tag">Mise en liasse</span>
+                        <span class="skill-tag">Assemblages mécaniques</span>
+                        <span class="skill-tag">Surfacique</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>📐 Méthodes & Documentation</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">FTA – Tolérancement</span>
+                        <span class="skill-tag">BOM – Bill of Materials</span>
+                        <span class="skill-tag">Cahier des charges</span>
+                        <span class="skill-tag">Pré-étude surfacique</span>
+                        <span class="skill-tag">Procédés MLI</span>
+                        <span class="skill-tag">Panneaux NIDA</span>
+                        <span class="skill-tag">Calepinage</span>
+                        <span class="skill-tag">Conception outillages</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>👥 Soft Skills</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Travail en équipe</span>
+                        <span class="skill-tag">Communication technique</span>
+                        <span class="skill-tag">Management d'équipe</span>
+                        <span class="skill-tag">Rigueur & fiabilité</span>
+                        <span class="skill-tag">Sens du service</span>
+                        <span class="skill-tag">Gestion de la pression</span>
+                        <span class="skill-tag">Adaptabilité</span>
+                        <span class="skill-tag">Esprit d'équipe</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Expériences professionnelles -->
+        <section id="experience">
+            <h2 class="section-title">Expériences professionnelles</h2>
+            <div class="experience-timeline">
+                <div class="experience-item">
+                    <span class="experience-icon">🛰</span>
+                    <div class="experience-header">
+                        <h3 class="experience-title">Dessinateur Industriel Spatial</h3>
+                        <p class="experience-company">Expleo Group – Sous-traitant Airbus Defense & Space</p>
+                        <p class="experience-date">Depuis Janvier 2023 | Labège, France</p>
+                    </div>
+                    <div class="experience-details">
+                        <strong>Section Instrument</strong>
+                        <ul>
+                            <li><strong>Projet Trishna :</strong> Conception et modifications de la Baseplate avec mise en plan 3D type FTA, garantissant la conformité aux spécifications spatiales</li>
+                            <li><strong>Projet MSR :</strong> Design complet de panneaux NIDA (Slice, Doubleurs, Embedded, colle ECCOBOND, Renforts) en utilisant des macros sous 3DEXPERIENCE pour optimiser la production</li>
+                        </ul>
+                        <strong>Section Outillage</strong>
+                        <ul>
+                            <li><strong>Projet LSTM :</strong> Conception d'outillages spécialisés pour tests vibratoires et assemblage d'équipements sensibles, avec mise en liasse complète et gestion de BOM pour assurer la traçabilité</li>
+                        </ul>
+                        <strong>Section MLI</strong>
+                        <ul>
+                            <li><strong>Projet LSTM :</strong> Pré-étude surfacique pour déterminer le nombre de MLI nécessaires et identifier les zones à risque, suivie de la conception détaillée des MLI après validation et calepinage optimisé</li>
+                        </ul>
+                        <p style="margin-top: 15px; color: var(--accent-blue);"><strong>Outils :</strong> CATIA V5, 3DEXPERIENCE, CREO Parametric, FTA, BOM</p>
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <span class="experience-icon">✈</span>
+                    <div class="experience-header">
+                        <h3 class="experience-title">Dessinateur Industriel Aéronautique</h3>
+                        <p class="experience-company">Expleo Group</p>
+                        <p class="experience-date">Août 2022 – Décembre 2022 | Toulouse, France</p>
+                    </div>
+                    <div class="experience-details">
+                        <ul>
+                            <li><strong>Projet POC CORAC A320 :</strong> Conception innovante d'un plancher modulaire pour améliorer la flexibilité d'aménagement cabine</li>
+                            <li>Analyse approfondie de scans 3D pour identifier et modéliser les zones de fixation critiques entre le plancher et le fuselage, assurant l'intégrité structurelle</li>
+                            <li>Collaboration avec les équipes d'ingénierie pour valider les solutions techniques et garantir la conformité aux normes aéronautiques</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <span class="experience-icon">🪑</span>
+                    <div class="experience-header">
+                        <h3 class="experience-title">Dessinateur Aménagement Cabine – Stage 6 mois</h3>
+                        <p class="experience-company">ECM Engineering Conception Maintenance</p>
+                        <p class="experience-date">Février 2022 – Juin 2022 | Blagnac, France</p>
+                    </div>
+                    <div class="experience-details">
+                        <ul>
+                            <li>Initiation complète à l'aménagement cabine avec immersion dans les processus de certification aéronautique</li>
+                            <li><strong>Projet SRS :</strong> Extension d'effectivité sur avion A350 avec mise en liasse technique détaillée pour assurer la conformité réglementaire</li>
+                            <li><strong>Projet FOKKER :</strong> Modification de meubles de rangement cabine en respectant les contraintes d'encombrement et de certification</li>
+                            <li>Formation à la gestion de projet, à la réglementation aéronautique (CS-25) et aux processus de certification EASA</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <span class="experience-icon">👔</span>
+                    <div class="experience-header">
+                        <h3 class="experience-title">Assistant de Direction</h3>
+                        <p class="experience-company">McDonald's – Plusieurs établissements</p>
+                        <p class="experience-date">Septembre 2015 – Juillet 2021 | Villefranche-de-Lauragais, Castanet, Castelnaudary, Revel</p>
+                    </div>
+                    <div class="experience-details">
+                        <ul>
+                            <li>Management opérationnel d'une équipe de 30 collaborateurs avec responsabilité sur la planification, la formation et l'évaluation des performances</li>
+                            <li>Formation et supervision des nouveaux membres du personnel, développement des compétences et accompagnement dans la montée en autonomie</li>
+                            <li>Responsable Marketing et Qualité Produit : mise en œuvre des standards de qualité, suivi des indicateurs de performance et amélioration continue</li>
+                            <li>Gestion de la pression en environnement à forte affluence, développement de stratégies pour atteindre et dépasser les objectifs commerciaux fixés</li>
+                            <li>Développement d'une forte capacité d'adaptation, de résolution de problèmes et de gestion des priorités en contexte exigeant</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Formation -->
+        <section id="formation">
+            <h2 class="section-title">Formation</h2>
+            <div class="formation-grid">
+                <div class="formation-item">
+                    <div class="formation-year">2021–2022</div>
+                    <div class="formation-details">
+                        <h3>Licence Professionnelle Conception et Fabrication Assistée par Ordinateur</h3>
+                        <p>IUT de Figeac – Université Toulouse Jean Jaurès</p>
+                    </div>
+                </div>
+
+                <div class="formation-item">
+                    <div class="formation-year">2014–2015</div>
+                    <div class="formation-details">
+                        <h3>Classe Préparatoire ATS (Adaptation Technicien Supérieur)</h3>
+                        <p>Lycée Louis Rascol – Albi</p>
+                    </div>
+                </div>
+
+                <div class="formation-item">
+                    <div class="formation-year">2012–2014</div>
+                    <div class="formation-details">
+                        <h3>BTS Conception de Produits Industriels</h3>
+                        <p>Lycée Pierre Paul Riquet – Saint-Orens-de-Gameville</p>
+                    </div>
+                </div>
+
+                <div class="formation-item">
+                    <div class="formation-year">2010–2011</div>
+                    <div class="formation-details">
+                        <h3>Bac STI Génie Mécanique et Productique</h3>
+                        <p>Lycée Pierre Paul Riquet – Saint-Orens-de-Gameville</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projets & réalisations -->
+        <section id="projects">
+            <h2 class="section-title">Projets & réalisations marquants</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>🛰 Baseplate Instrument – Trishna</h3>
+                    <span class="project-label">Contexte</span>
+                    <p>Programme satellite Trishna d'observation thermique pour Airbus Defense & Space</p>
+                    <span class="project-label">Rôle</span>
+                    <p>Conception complète de la Baseplate support d'instruments avec contraintes thermiques et vibratoires. Réalisation des plans 3D type FTA pour assurer le tolérancement géométrique.</p>
+                    <span class="project-label">Livrables</span>
+                    <p>Liasse de plans FTA, BOM détaillé, modèle 3D validé pour fabrication</p>
+                    <div class="project-tools">
+                        <span class="project-tool">CATIA V5</span>
+                        <span class="project-tool">FTA</span>
+                        <span class="project-tool">BOM</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>🔩 Panneaux NIDA – MSR</h3>
+                    <span class="project-label">Contexte</span>
+                    <p>Programme Mars Sample Return – Conception de structures sandwich légères haute performance</p>
+                    <span class="project-label">Rôle</span>
+                    <p>Design complet des panneaux NIDA (Slice, Doubleurs, Embedded, Renforts) avec utilisation de macros 3DEXPERIENCE pour automatiser la conception. Gestion de l'assemblage avec colle ECCOBOND.</p>
+                    <span class="project-label">Livrables</span>
+                    <p>Panneaux NIDA optimisés, procédures d'assemblage, documentation technique complète</p>
+                    <div class="project-tools">
+                        <span class="project-tool">3DEXPERIENCE</span>
+                        <span class="project-tool">Macros</span>
+                        <span class="project-tool">NIDA</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>🔧 Outillages Test Vibration – LSTM</h3>
+                    <span class="project-label">Contexte</span>
+                    <p>Programme LSTM – Besoin d'outillages spécifiques pour tests d'environnement spatial</p>
+                    <span class="project-label">Rôle</span>
+                    <p>Conception de pièces et assemblages permettant les tests vibratoires et l'intégration d'équipements sensibles. Mise en liasse technique avec BOM exhaustif pour traçabilité.</p>
+                    <span class="project-label">Livrables</span>
+                    <p>Outillages de test validés, liasses de plans, BOM, procédures d'utilisation</p>
+                    <div class="project-tools">
+                        <span class="project-tool">CATIA V5</span>
+                        <span class="project-tool">CREO</span>
+                        <span class="project-tool">BOM</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>🛡 Systèmes MLI – LSTM</h3>
+                    <span class="project-label">Contexte</span>
+                    <p>Protection thermique Multi-Layer Insulation pour équipements satellitaires</p>
+                    <span class="project-label">Rôle</span>
+                    <p>Pré-étude surfacique complète pour identifier les zones à couvrir et anticiper les zones à risque. Conception des MLI après validation avec calepinage optimisé pour minimiser les ponts thermiques.</p>
+                    <span class="project-label">Livrables</span>
+                    <p>Pré-étude surfacique, conception MLI finalisée, calepinage, plans de découpe</p>
+                    <div class="project-tools">
+                        <span class="project-tool">Surfacique</span>
+                        <span class="project-tool">MLI</span>
+                        <span class="project-tool">Calepinage</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>✈ Plancher Modulaire – POC CORAC A320</h3>
+                    <span class="project-label">Contexte</span>
+                    <p>Projet de R&D CORAC pour améliorer la modularité des aménagements cabine A320</p>
+                    <span class="project-label">Rôle</span>
+                    <p>Conception d'un système de plancher modulaire innovant. Analyse de scans 3D du fuselage pour identifier précisément les zones de fixation structurelles.</p>
+                    <span class="project-label">Livrables</span>
+                    <p>Concept de plancher modulaire, points de fixation validés, modèle 3D exploitable</p>
+                    <div class="project-tools">
+                        <span class="project-tool">Scan 3D</span>
+                        <span class="project-tool">CATIA V5</span>
+                        <span class="project-tool">Innovation</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <h3>🪑 Extension Effectivité – A350 SRS</h3>
+                    <span class="project-label">Contexte</span>
+                    <p>Extension de l'applicabilité d'équipements cabine sur variantes A350</p>
+                    <span class="project-label">Rôle</span>
+                    <p>Analyse des contraintes de certification, adaptation des designs existants, mise en liasse technique complète pour validation EASA.</p>
+                    <span class="project-label">Livrables</span>
+                    <p>Liasse de plans certifiée, dossier de conformité, documentation technique</p>
+                    <div class="project-tools">
+                        <span class="project-tool">Aménagement cabine</span>
+                        <span class="project-tool">Certification</span>
+                        <span class="project-tool">EASA</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Centres d'intérêt -->
+        <section id="interests">
+            <h2 class="section-title">Centres d'intérêt</h2>
+            <div class="interests-container">
+                <div class="interest-item">
+                    <span class="interest-icon">✏️</span>
+                    <p>Dessin</p>
+                </div>
+                <div class="interest-item">
+                    <span class="interest-icon">💻</span>
+                    <p>High Tech</p>
+                </div>
+                <div class="interest-item">
+                    <span class="interest-icon">📚</span>
+                    <p>Lecture</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact">
+            <h2 class="section-title">Contact</h2>
+            <div class="contact-section">
+                <h3 style="font-size: 1.8rem; margin-bottom: 20px; color: var(--text-primary);">Dan ARNOUD</h3>
+                <p style="color: var(--text-secondary); margin-bottom: 20px;">Nailloux, Occitanie – Proche Toulouse</p>
+                
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span class="contact-item-icon">📞</span>
+                        <a href="tel:+33628060654">06 28 06 06 54</a>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-item-icon">📧</span>
+                        <a href="mailto:arnoud.dan@gmail.com">arnoud.dan@gmail.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-item-icon">🔗</span>
+                        <a href="https://www.linkedin.com/in/dan-arnoud-2201831b5" target="_blank">LinkedIn Profile</a>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-item-icon">📍</span>
+                        <span style="color: var(--text-secondary);">Nailloux (31560)</span>
+                    </div>
+                </div>
+                
+                <div class="contact-cta">
+                    <p style="font-size: 1.1rem; color: var(--text-primary); margin-bottom: 10px;">
+                        <strong>Intéressé par un renfort en conception mécanique pour vos projets Aéronautique & Spatial ?</strong>
+                    </p>
+                    <p>
+                        Disponible pour des missions de dessin industriel, conception d'outillages, systèmes NIDA/MLI, mise en liasse et gestion documentaire. N'hésitez pas à me contacter pour échanger sur vos besoins.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Dan ARNOUD – Tous droits réservés</p>
+        <p style="margin-top: 10px; font-size: 0.85rem;">Dossier de compétences – Dessinateur / Concepteur Mécanique – Aéronautique & Spatial</p>
+    </footer>
+</body>
+</html>
